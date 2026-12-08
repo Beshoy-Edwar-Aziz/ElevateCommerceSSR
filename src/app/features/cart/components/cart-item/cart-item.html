@@ -3,8 +3,8 @@
     <div class="grid grid-cols-4 gap-5 my-3">
       <img [src]="cartItem.product.imageCover" class="w-full" [alt]="cartItem?.product?.title" />
       <div>
-        <p class="text-2xl font-libre">{{ cartItem?.product?.title }}</p>
-        <span>{{ cartItem?.price | currency: 'EGP' }}</span>
+        <p class="text-sm sm:text-2xl mb-2 line-clamp-1 font-libre">{{ cartItem?.product?.title }}</p>
+        <span class="text-sm mt-2 sm:text-base sm:mt-0">{{ cartItem?.price | currency: 'EGP' }}</span>
       </div>
     </div>
     <div>

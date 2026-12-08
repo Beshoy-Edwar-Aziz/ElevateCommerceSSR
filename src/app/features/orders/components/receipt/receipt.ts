@@ -8,6 +8,7 @@ import { Auth } from '../../../../core/auth/services/auth';
 import { TokenInterface } from '../../../../core/auth/models/token-interface';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { InvalidTokenError } from 'jwt-decode';
 
 @Component({
   selector: 'app-receipt',

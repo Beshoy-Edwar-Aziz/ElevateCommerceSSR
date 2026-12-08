@@ -7,7 +7,7 @@ import { SignInUser } from '../models/sign-in-user';
 import { isPlatformBrowser } from '@angular/common';
 import { CookieService } from 'ngx-cookie-service';
 import { Router, UrlTree } from '@angular/router';
-import { jwtDecode } from 'jwt-decode';
+import { InvalidTokenError, jwtDecode } from 'jwt-decode';
 import { TokenInterface } from '../models/token-interface';
 @Injectable({
   providedIn: 'root',
@@ -37,14 +37,14 @@ export class Auth {
     this.cookiesService.set('authToken', userToken, {
       path: '/',
       secure: true,
-      sameSite: 'Strict',
+      sameSite: 'Strict'
     });
   }
   getToken(): string {
     if (isPlatformBrowser(this.platform)) {
       return this.cookiesService.get('authToken');
     } else {
-      return this.ssrService?.headers.get('cookie')?.split('authToken=').join('') || '';
+      return this.ssrService?.headers.get('cookie')?.split('authToken=')[1] || '';
     }
   }
   isAuthenticated(): Observable<boolean | UrlTree>{
