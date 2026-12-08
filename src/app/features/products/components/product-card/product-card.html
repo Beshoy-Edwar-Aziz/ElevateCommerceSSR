@@ -15,12 +15,20 @@
   <div
     class="translate-y-full opacity-0 group-hover:translate-0 group-hover:opacity-100 transition-all duration-300"
   >
+  @if(checkAuth()){
     <button
       (click)="onAddToCart()"
       class="add-btn w-full text-2xl cursor-pointer p-2 border rounded-xl hover:text-white hover:bg-dark-strong transition-all duration-100 prod-btn"
     >
       {{ 'product.add' | translate }}
     </button>
+  }@else {
+    <button
+      class="add-btn w-full text-2xl cursor-pointer p-2 border rounded-xl hover:text-white hover:bg-dark-strong transition-all duration-100 prod-btn"
+    >
+      {{ 'product.add' | translate }}
+    </button>
+  }
   </div>
 </div>
 

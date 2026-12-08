@@ -18,9 +18,10 @@ import { UserInfo } from './features/profile/components/user-info/user-info';
 import { ForgotPassword } from './core/auth/components/forgot-password/forgot-password';
 import { VerficationCode } from './core/auth/components/verfication-code/verfication-code';
 import { ResetPassword } from './core/auth/components/reset-password/reset-password';
+import { HomeLayout } from './core/layout/home-layout/home-layout';
 
 export const routes: Routes = [
-  { path: '', redirectTo: 'user', pathMatch: 'full' },
+  { path: '', redirectTo: 'main', pathMatch: 'full' },
   {
     path: 'auth',
     component: Auth,
@@ -35,12 +36,19 @@ export const routes: Routes = [
     ],
   },
   {
+    path:'main',
+    component:HomeLayout,
+    children:[
+      { path: '', redirectTo: 'home', pathMatch: 'full' },
+      { path: 'home', component: Home, title: 'Home' },
+    ]
+  },
+  {
     path: 'user',
     component: User,
     canActivate: [authGuard],
     children: [
-      { path: '', redirectTo: 'home', pathMatch: 'full' },
-      { path: 'home', component: Home, title: 'Home' },
+      { path: '', redirectTo: 'product', pathMatch: 'full' },
       { path: 'product', component: ProductList, title: 'Products' },
       { path: 'productDetail/:id', component: ProductDetails },
       { path: 'brand', component: Brand, title: 'Brands' },

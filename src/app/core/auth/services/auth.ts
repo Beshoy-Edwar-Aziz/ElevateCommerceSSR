@@ -62,4 +62,7 @@ export class Auth {
     this.cookiesService.delete('authToken', '/');
     this.router.navigate(['/auth/login']);
   }
+  isUserAuth():string{
+    return this.getToken();
+  }
 }

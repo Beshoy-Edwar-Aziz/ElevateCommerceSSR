@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Input, Output, signal, WritableSignal } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output, signal, WritableSignal } from '@angular/core';
 import { productsInterface } from '../../models/products-interface';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
+import { Auth } from '../../../../core/auth/services/auth';
 
 @Component({
   selector: 'product-card',
@@ -10,6 +11,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   styleUrl: './product-card.css',
 })
 export class ProductCard {
+  private readonly authService = inject(Auth);
   @Input({ required: false }) product!: productsInterface;
   @Input() wishList!:productsInterface[];
   @Output() productId = new EventEmitter<string>();
@@ -24,5 +26,8 @@ export class ProductCard {
   isProducts():boolean{
     return this.product?this.wishList?.some(item=>item?._id===this.product?._id):false;
 
+  }
+  checkAuth():boolean{
+    return this.authService.getToken()?true:false;
   }
 }

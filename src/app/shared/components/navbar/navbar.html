@@ -30,17 +30,18 @@
       id="navbar-default"
     >
       <a>
-        <h1 class="text-main text-2xl font-bold cursor-pointer" routerLink="/user/home">
+        <h1 class="text-main text-2xl font-bold cursor-pointer" routerLink="/main/home">
           Elevate Commerce
         </h1>
       </a>
+      @if(checkAuth()){
       @if (layout == 'user') {
         <ul
           class="font-semibold flex flex-col pb-2 space-y-1 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0 "
         >
           <li >
             <a
-              routerLink="home"
+              routerLink="/main/home"
               routerLinkActive="text-fg-brand"
               class="block hover:text-fg-brand"
               >{{ 'navbar.home' | translate }}</a
@@ -48,7 +49,7 @@
           </li>
           <li >
             <a
-              routerLink="product"
+              routerLink="/user/product"
               routerLinkActive="text-fg-brand"
               class="block hover:text-fg-brand"
               >{{ 'navbar.products' | translate }}</a
@@ -56,7 +57,7 @@
           </li>
           <li >
             <a
-              routerLink="brand"
+              routerLink="/user/brand"
               routerLinkActive="text-fg-brand"
               class="block hover:text-fg-brand"
               >{{ 'navbar.brands' | translate }}</a
@@ -230,6 +231,56 @@
           <app-language></app-language>
         </ul>
       }
+    }@else {
+         <ul
+          class="font-semibold flex flex-col pb-2 space-y-1 md:p-0 mt-4 md:flex-row md:space-x-8 md:mt-0 "
+        >
+          <li >
+            <a
+              routerLink="/main/home"
+              routerLinkActive="text-fg-brand"
+              class="block hover:text-fg-brand"
+              >{{ 'navbar.home' | translate }}</a
+            >
+          </li>
+          <li >
+            <a
+              routerLink="/user/product"
+              routerLinkActive="text-fg-brand"
+              class="block hover:text-fg-brand"
+              >{{ 'navbar.products' | translate }}</a
+            >
+          </li>
+          <li >
+            <a
+              routerLink="/user/brand"
+              routerLinkActive="text-fg-brand"
+              class="block hover:text-fg-brand"
+              >{{ 'navbar.brands' | translate }}</a
+            >
+          </li>
+        </ul>
+      <ul class="flex flex-col md:flex-row gap-5">
+          <li >
+            <a
+              routerLink="login"
+              routerLinkActive="text-fg-brand"
+              class="block hover:text-fg-brand"
+              aria-current="page"
+              >SignIn</a
+            >
+          </li>
+          <li >
+            <a
+              routerLink="register"
+              routerLinkActive="text-fg-brand"
+              class="block transition-all duration-100 hover:text-fg-brand"
+              >SignUp</a
+            >
+          </li>
+          <app-language></app-language>
+        </ul>
+    }
     </div>
   </div>
 </nav>

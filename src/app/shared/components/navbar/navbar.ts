@@ -65,4 +65,7 @@ export class Navbar implements OnInit {
     this.authService.logOut();
     this.toastrService.success('Successfully Logged Out', 'Success');
   }
+  checkAuth():boolean{
+    return this.authService.getToken()? true:false;
+  }
 }
